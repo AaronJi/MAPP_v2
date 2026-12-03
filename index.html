@@ -12,12 +12,12 @@
         margin: 0;
         min-height: 100vh;
         min-height: 100svh;
-        background: #f8fafc;
+        background: #f3f5f0;
         color: #172a3a;
         font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         text-align: center;
       }
-      .site-header { background: #fff; border-bottom: 1px solid #dce5eb; }
+      .site-header { background: #fff; border-bottom: 1px solid #d6e1db; }
       .site-nav, main {
         width: calc(100% - 2 * var(--page-gutter));
         max-width: var(--page-max-width);
@@ -56,37 +56,51 @@
         text-decoration: none;
         scroll-margin-top: 48px;
       }
-      .site-tab:hover { color: #1b6268; background: #f3f8f8; }
-      .site-tab:target, .site-tab[aria-current="page"] { color: #1b6268; border-bottom-color: #237c83; }
-      main { padding: 48px 0; }
-      .site-hero { margin-bottom: 24px; }
+      .site-tab:hover { color: #18554c; background: #eff6f1; }
+      .site-tab:target, .site-tab[aria-current="page"] { color: #18554c; border-bottom-color: #257265; }
+      main { padding: 24px 0 48px; }
+      .site-hero {
+        position: relative;
+        margin-bottom: 24px;
+        padding: clamp(24px, 4vw, 52px) 20px;
+        border: 1px solid #28564d;
+        border-radius: 18px;
+        background:
+          radial-gradient(ellipse at 82% 8%, #2a5750 0%, transparent 58%),
+          linear-gradient(135deg, #102d28, #173c36);
+        color: #fffdf4;
+      }
       h1 {
         margin: 0;
-        font-size: clamp(3.5rem, 12vw, 6rem);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(3.25rem, 8vw, 5rem);
         font-weight: 700;
-        letter-spacing: -0.05em;
-        line-height: 1.1;
+        letter-spacing: -0.065em;
+        line-height: 1;
       }
       .title {
-        margin: 8px 0 0;
-        font-size: min(1.75rem, 2.6vw);
-        font-weight: 400;
-        line-height: 1.5;
-        white-space: nowrap;
+        max-width: 42ch;
+        margin: 12px auto 0;
+        color: #deebe3;
+        font-size: clamp(1rem, 2.3vw, 1.4rem);
+        line-height: 1.45;
+        text-wrap: balance;
       }
       .code-button {
         display: inline-block;
-        margin-top: 24px;
-        padding: 10px 24px;
+        margin-top: 18px;
+        padding: 8px 20px;
+        border: 1px solid #96b7a9;
         border-radius: 8px;
-        background: #237c83;
-        color: #fff;
-        font-size: 1rem;
-        font-weight: 600;
+        background: #fffdf4;
+        color: #173c36;
+        font-size: 0.9rem;
+        font-weight: 700;
         line-height: 1.5;
         text-decoration: none;
       }
-      .code-button:hover { background: #1b6268; }
+      .code-button:hover { background: #d9eee3; }
+      .code-button:focus-visible { outline-color: #fffdf4; }
       a:focus-visible, button:focus-visible {
         outline: 3px solid #172a3a;
         outline-offset: 4px;
@@ -103,13 +117,15 @@
       .figure-card {
         margin: 0 0 32px;
         padding: 28px;
-        border: 1px solid #dce5eb;
+        border: 1px solid #d6e1db;
         border-radius: 16px;
         background: #fff;
+        box-shadow: 0 8px 24px #233f3210;
       }
       .figure-card h2 {
         margin: 0 0 20px;
-        font-size: clamp(1.25rem, 3vw, 1.6rem);
+        font-size: clamp(1.25rem, 3vw, 1.7rem);
+        letter-spacing: -0.018em;
         line-height: 1.35;
       }
       .atlas-guide { margin-top: 24px; }
@@ -148,7 +164,7 @@
         text-align: right;
         white-space: nowrap;
       }
-      .research-table thead th { background: #edf5f5; color: #253e4e; }
+      .research-table thead th { background: #e9f2ed; color: #253e4e; }
       .research-table tbody th { font-weight: 600; }
       .research-table .stage { text-align: left; background: #f8fafc; vertical-align: middle; }
       .research-table tbody tr:nth-child(even) td { background: #f8fafc; }
@@ -232,7 +248,8 @@
       }
       @media (max-width: 600px) {
         :root { --page-gutter: 16px; }
-        main { padding: 32px 0; }
+        main { padding: 16px 0 32px; }
+        .site-hero { border-radius: 14px; }
         .site-brand { font-size: 1.3rem; }
         .site-tab { min-height: 46px; padding: 0 5px; font-size: 0.85rem; }
         .figure-card { padding: 20px 16px; border-radius: 12px; }
@@ -244,9 +261,9 @@
         :root { --page-gutter: 16px; }
         .site-tab { min-height: 44px; }
         main { padding-block: 16px 24px; }
-        .site-hero { margin-bottom: 16px; }
+        .site-hero { margin-bottom: 16px; padding-block: 16px; }
         .site-hero h1 { font-size: clamp(2.25rem, 10svh, 3.5rem); }
-        .site-hero .title { margin-top: 4px; font-size: min(1.1rem, 2.6vw); }
+        .site-hero .title { margin-top: 6px; font-size: clamp(0.9rem, 2.6vw, 1.1rem); }
         .code-button { margin-top: 10px; padding: 6px 18px; }
         .figure-card { padding-inline: 16px; }
         .browse-heading { flex-wrap: wrap; gap: 8px 12px; }
